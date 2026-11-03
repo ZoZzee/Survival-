@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Animator _handAnimator;
     private SaveSystem _saveSystem;
     [SerializeField] private GameObject _bag;
-    [SerializeField] private Map _map;
+    [SerializeField] private MapController _map;
 
     [Header("Input")]
     [SerializeField] private PlayerInput _playerInput;
@@ -103,7 +103,9 @@ public class PlayerController : MonoBehaviour
         {
             cursorVisibleAndLock();
             movePermanent();
-            _map.inActivate();
+            // Треба добавити посилання на мапу
+
+            _map.Svich();
         }
         
     }
