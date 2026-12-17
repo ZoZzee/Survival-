@@ -20,3 +20,12 @@ MonoBehaviour:
     healthAmount: 20
     hungerAmount: 30
     energyAmount: 25
+  stackable: 1
+  tool:
+    isTool: 0
+    effectiveness: 0
+    durability: 0
+    type: 0
+  build:
+    isBuild: 0
+    prefab: {fileID: 0}

@@ -1,12 +1,18 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
     public Equipment inventory;
-    public Equipment bagInventory;
 
+    [SerializeField] private GameObject inventoryBag;
+    [SerializeField] private GameObject inventoryDownPanel;
 
+    private void Awake()
+    {
+        inventory.cells = inventoryDownPanel.GetComponentsInChildren<Cell>();
+    }
     private void Start()
     {
         Refresh();
@@ -26,18 +32,6 @@ public class Inventory : MonoBehaviour
                 break;
             }
         }
-        if (!haveItem)
-        {
-            for (int i = 0; i < bagInventory.items.Length; i++)
-            {
-                if (bagInventory.items[i] == newItem)
-                {
-                    haveItem = true;
-                    bagInventory.counts[i] += 1;
-                    break;
-                }
-            }
-        }
 
         if (!haveItem)
         {
@@ -49,18 +43,6 @@ public class Inventory : MonoBehaviour
                     inventory.counts[i] = 1;
                     addInInventory = true;
                     break;
-                }
-            }
-            if (!addInInventory)
-            {
-                for (int i = 0; i < bagInventory.items.Length; i++)
-                {
-                    if (bagInventory.items[i] == null)
-                    {
-                        bagInventory.items[i] = newItem;
-                        bagInventory.counts[i] = 1;
-                        break;
-                    }
                 }
             }
         }
@@ -94,14 +76,6 @@ public class Inventory : MonoBehaviour
                 inventory.items[i] = null;
             }
             inventory.cells[i].RefreshCell(inventory.items[i], inventory.counts[i]);
-        }
-        for (int i = 0; i < bagInventory.cells.Length; i++)
-        {
-            if (bagInventory.counts[i] == 0 && bagInventory.items[i] != null)
-            {
-                bagInventory.items[i] = null;
-            }
-            bagInventory.cells[i].RefreshCell(bagInventory.items[i], bagInventory.counts[i]);
         }
     }
 

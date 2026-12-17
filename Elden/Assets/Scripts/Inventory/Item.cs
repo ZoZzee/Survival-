@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using UnityEngine;
 
@@ -8,9 +9,11 @@ public class Item : ScriptableObject
 {
     public string itemName;
     public Sprite icon;
+    public bool stackable = false;
 
     public GameObject prefab;
 
+    public Weapon weapon;
     public Usable usable;
     public Tool tool;
     public Build build;
@@ -33,12 +36,30 @@ public class Tool
     public enum ToolType
     {
         Axe,
-        Pickaxe,
-        Weapon
+        Pickaxe
     }
     public ToolType type;
 }
+[Serializable]
+public class Weapon
+{
+    public enum WeaponType
+    {
+        TwoHandedSword,
+        OneHandedSwords,
+        TwoHandedAxes,
+        Staves,
+        Bows
+    }
+    public bool isWeapon;
+    public int attack;
+    public int intellect;
+    public int criticalStrike;
+    public int defence;
+    public int hp;
+    public float haste;
 
+}
 [Serializable]
 public class Build
 {

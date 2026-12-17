@@ -29,13 +29,15 @@ public class inventoryController : MonoBehaviour
     [Header("References")]
     private NeedsManager _needsManager;
     [SerializeField] public Inventory _playerInventory; // Зробив публічним для бистрого прототипування інвентарю
+    [SerializeField] public PlayerController _playerController; 
+
     [SerializeField] private PlayerBuilding _playerBuilding;
     public Cell[] cells;
     private Camera _mainCamera;
 
     private SaveSystem _saveSystem;
 
-
+    
     private void Start()
     {
         cells = _playerInventory.inventory.cells;
@@ -101,6 +103,10 @@ public class inventoryController : MonoBehaviour
     }
     private void HandleSelection()
     {
+        if(_playerController.mapEnable == true)
+        {
+            return;
+        }
         if (_leftSelectionAction.action.triggered)
         {
             SetSelection(-1);

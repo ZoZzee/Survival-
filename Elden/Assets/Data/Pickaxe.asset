@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Pickaxe
   icon: {fileID: 21300000, guid: 2e5450b4a77c310459f974358ae07b37, type: 3}
+  stackable: 0
   prefab: {fileID: 5617058104424322524, guid: 2e37c2ef3e397694c8366ea4d6038100, type: 3}
+  weapon:
+    isWeapon: 1
+    attack: 10
+    intellect: 0
+    criticalStrike: 0
+    defence: 5
+    hp: 10
+    haste: 3.5
   usable:
     isUsable: 0
     healthAmount: 0
@@ -25,3 +34,6 @@ MonoBehaviour:
     effectiveness: 30
     durability: 40
     type: 1
+  build:
+    isBuild: 0
+    prefab: {fileID: 0}

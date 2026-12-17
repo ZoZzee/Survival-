@@ -20,6 +20,7 @@ MonoBehaviour:
     healthAmount: 0
     hungerAmount: 0
     energyAmount: 0
+  stackable: 1
   tool:
     isTool: 0
     effectiveness: 0

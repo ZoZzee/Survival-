@@ -25,14 +25,14 @@ public class DraggItems : MonoBehaviour, IPointerClickHandler
                     TransferCells(_inventory.inventory.items[i], _inventory.inventory.counts[i],_cell, _inventory.inventory);
                 
             }
-        }
-        for (int i = 0; i < _inventory.bagInventory.cells.Length; i++)
-        {
-            if (_inventory.bagInventory.cells[i] == _cell)
-            {
-                    TransferCells(_inventory.bagInventory.items[i], _inventory.bagInventory.counts[i],_cell, _inventory.bagInventory);
+        //}
+        //for (int i = 0; i < _inventory.bagInventory.cells.Length; i++)
+        //{
+        //    if (_inventory.bagInventory.cells[i] == _cell)
+        //    {
+        //            TransferCells(_inventory.bagInventory.items[i], _inventory.bagInventory.counts[i],_cell, _inventory.bagInventory);
                 
-            }
+        //    }
         }
 
     }

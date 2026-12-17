@@ -34,6 +34,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _InventoryBagAction;
     [SerializeField] private InputActionReference _mapAction;
 
+
+    [Header("Bool")]
+    public bool mapEnable;
+
     private Vector2 p_moveInput;
     private Vector2 p_lookInput;
 
@@ -52,6 +56,8 @@ public class PlayerController : MonoBehaviour
 
         _saveSystem.OnSaveRequested += Save;
         _saveSystem.OnLoadRequested += Load;
+
+        mapEnable = false;
 
     }
     private void OnDisable()
@@ -91,7 +97,7 @@ public class PlayerController : MonoBehaviour
         HandleMovement(p_moveInput);
         HandleLook(p_lookInput);
         
-        InventoryActivation();
+        //InventoryActivation();
         MapActivation();
 
 
@@ -104,7 +110,7 @@ public class PlayerController : MonoBehaviour
             cursorVisibleAndLock();
             movePermanent();
             // Треба добавити посилання на мапу
-
+            mapEnable = !mapEnable;
             _map.Svich();
         }
         
@@ -118,7 +124,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void cursorVisibleAndLock()
+    public void cursorVisibleAndLock()
     {
         Cursor.visible = !Cursor.visible;
         if (Cursor.visible == true)

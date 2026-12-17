@@ -20,6 +20,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private inventoryController _inventoryController;
 
 
+
     [Header("Input")]
     [SerializeField] private InputActionReference _interactAction;
     [SerializeField] private InputActionReference _useToolAction;
@@ -42,8 +43,9 @@ public class PlayerInteraction : MonoBehaviour
 
                 if (_interactAction.action.triggered)
                 {
-                    _playerInventory.AddItem(itemToInteract.item);
-                    _inventoryController.RefreshSelection();
+                    InventoryManager.instance.AddItem(itemToInteract.item);
+                    //_playerInventory.AddItem(itemToInteract.item);
+                    //_inventoryController.RefreshSelection();
                     Destroy(hit.collider.gameObject);
                 }
             }
@@ -81,8 +83,4 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    //private Coroutine
-    //{
-
-    //}
 }

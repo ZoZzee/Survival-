@@ -60,17 +60,17 @@ public class SelectionCell : MonoBehaviour
                             //Debug.Log("Перший предмет перенесенно");
                         }
                     }
-                    for (int i = 0; i < _inventory.bagInventory.cells.Length; i++)
-                    {
-                        if (_inventory.bagInventory.cells[i] == cell)
-                        {
-                            _inventory.bagInventory.items[i] = moveItem;
-                            _inventory.bagInventory.counts[i] = countItems;
-                            _inventory.bagInventory.cells[i].RefreshCell(moveItem, countItems);
-                            CleenCell();
-                            //Debug.Log("Перший предмет перенесенно");
-                        }
-                    }
+                    //for (int i = 0; i < _inventory.bagInventory.cells.Length; i++)
+                    //{
+                    //    if (_inventory.bagInventory.cells[i] == cell)
+                    //    {
+                    //        _inventory.bagInventory.items[i] = moveItem;
+                    //        _inventory.bagInventory.counts[i] = countItems;
+                    //        _inventory.bagInventory.cells[i].RefreshCell(moveItem, countItems);
+                    //        CleenCell();
+                    //        //Debug.Log("Перший предмет перенесенно");
+                    //    }
+                    //}
 
                 }
             }
